@@ -23,7 +23,7 @@ Search papers, read abstracts, browse categories and download PDFs — all from 
 
 ## Install
 
-Requires Rust 1.80+ and (on Linux) the [`mold`](https://github.com/rui314/mold) linker — remove the `.cargo/config.toml` if you don't have it.
+Requires Rust 1.80+. Installing from crates.io uses your default toolchain — no extra setup needed.
 
 ```bash
 cargo install arxiv-spider

@@ -1,6 +1,6 @@
 [package]
 name = "arxiv-spider"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2024"
 license = "MIT"
 description = "A no-API, scrape-based command-line client for arXiv, powered by spider-rs."
@@ -10,6 +10,7 @@ keywords = ["arxiv", "cli", "scraper", "research", "papers"]
 categories = ["command-line-utilities"]
 homepage = "https://github.com/wjsoj/arxiv-cli"
 authors = ["wjsoj"]
+exclude = [".cargo/*", "target/*"]
 
 [dependencies]
 spider = { version = "2", features = ["sync", "ua_generator"] }

@@ -1,4 +1,4 @@
-# arxiv-cli
+# arxiv-spider
 
 > A no-API, scrape-based command-line client for [arXiv.org](https://arxiv.org), written in Rust and powered by [spider-rs](https://github.com/spider-rs/spider).
 
@@ -19,13 +19,16 @@ Search papers, read abstracts, browse categories and download PDFs — all from 
 - **`open`** a paper in your default browser (abstract or PDF).
 
 > [!NOTE]
-> arxiv-cli scrapes HTML. It does **not** depend on the official arXiv API or on any hosted service. All parsing happens locally.
+> arxiv-spider scrapes HTML. It does **not** depend on the official arXiv API or on any hosted service. All parsing happens locally.
 
 ## Install
 
 Requires Rust 1.80+ and (on Linux) the [`mold`](https://github.com/rui314/mold) linker — remove the `.cargo/config.toml` if you don't have it.
 
 ```bash
+cargo install arxiv-spider
+
+# or from source
 git clone https://github.com/wjsoj/arxiv-cli.git
 cd arxiv-cli
 cargo install --path .
@@ -35,33 +38,33 @@ Or just build locally:
 
 ```bash
 cargo build --release
-./target/release/arxiv-cli --help
+./target/release/arxiv-spider --help
 ```
 
 ## Quick start
 
 ```bash
 # Full-text search
-arxiv-cli search "diffusion model" --limit 10 --sort newest-submitted
+arxiv-spider search "diffusion model" --limit 10 --sort newest-submitted
 
 # Limit to a submission date range
-arxiv-cli search "transformer" --from 2024-01-01 --to 2024-06-30
+arxiv-spider search "transformer" --from 2024-01-01 --to 2024-06-30
 
 # Show a paper's metadata + abstract
-arxiv-cli show 2401.12345
+arxiv-spider show 2401.12345
 
 # List the newest papers in a category
-arxiv-cli list cs.CL --limit 25
+arxiv-spider list cs.CL --limit 25
 
 # Download one or many PDFs concurrently
-arxiv-cli download 2401.12345 2401.23456 -d ~/Documents/arxiv -j 4
+arxiv-spider download 2401.12345 2401.23456 -d ~/Documents/arxiv -j 4
 
 # Open in the browser
-arxiv-cli open 2401.12345           # abstract page
-arxiv-cli open 2401.12345 --pdf     # PDF
+arxiv-spider open 2401.12345           # abstract page
+arxiv-spider open 2401.12345 --pdf     # PDF
 
 # JSON output for scripting
-arxiv-cli list physics.comp-ph --limit 100 --json | jq '.[].id'
+arxiv-spider list physics.comp-ph --limit 100 --json | jq '.[].id'
 ```
 
 Every subcommand has a short alias: `s`, `get`, `ls`, `dl`.
@@ -77,15 +80,15 @@ Every subcommand has a short alias: `s`, `get`, `ls`, `dl`.
 | `open <id>`          | —      | Open the abstract (or PDF with `--pdf`) in the default browser |
 | `cache path\|clear`  | —      | Inspect / clear the on-disk HTML cache                       |
 
-Run `arxiv-cli <command> --help` for full flag reference.
+Run `arxiv-spider <command> --help` for full flag reference.
 
 ## Example: bulk download
 
 Fetch the newest 100 computational-physics papers to `~/Documents/arxiv`:
 
 ```bash
-ids=$(arxiv-cli list physics.comp-ph --limit 100 --json | jq -r '.[].id')
-arxiv-cli download ${=ids} -d ~/Documents/arxiv -j 4
+ids=$(arxiv-spider list physics.comp-ph --limit 100 --json | jq -r '.[].id')
+arxiv-spider download ${=ids} -d ~/Documents/arxiv -j 4
 ```
 
 Observed on a home connection: **100 PDFs (~627 MB) in ~180 s**, no throttling from arXiv.
@@ -109,7 +112,7 @@ Observed on a home connection: **100 PDFs (~627 MB) in ~180 s**, no throttling f
 - **`scraper`** parses the returned HTML using CSS selectors specific to each page type.
 - **`reqwest`** streams PDFs directly from `/pdf/<id>`, each request getting its own rotated UA.
 - **`indicatif`** drives a multi-bar progress UI for concurrent downloads.
-- **Local HTML cache** is keyed by SHA-256(url), stored under `$XDG_CACHE_HOME/arxiv-cli/`.
+- **Local HTML cache** is keyed by SHA-256(url), stored under `$XDG_CACHE_HOME/arxiv-spider/`.
 
 ## Configuration
 
@@ -126,8 +129,8 @@ Observed on a home connection: **100 PDFs (~627 MB) in ~180 s**, no throttling f
 ## Cache
 
 ```bash
-arxiv-cli cache path     # print cache directory
-arxiv-cli cache clear    # delete all cached HTML
+arxiv-spider cache path     # print cache directory
+arxiv-spider cache clear    # delete all cached HTML
 ```
 
 Entries expire after 6 hours. Pass `--no-cache` on any command to bypass it for a single invocation.

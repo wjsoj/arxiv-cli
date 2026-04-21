@@ -8,7 +8,7 @@ const DEFAULT_TTL: Duration = Duration::from_secs(6 * 60 * 60);
 pub fn cache_dir() -> PathBuf {
     dirs::cache_dir()
         .unwrap_or_else(|| PathBuf::from("."))
-        .join("arxiv-cli")
+        .join("arxiv-spider")
 }
 
 fn key_path(url: &str) -> PathBuf {

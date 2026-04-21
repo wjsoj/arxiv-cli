@@ -117,7 +117,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "arxiv-cli"
+name = "arxiv-spider"
 version = "0.1.0"
 dependencies = [
  "anyhow",

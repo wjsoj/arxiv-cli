@@ -1,7 +1,7 @@
 use clap::{Parser, Subcommand, ValueEnum};
 
 const LONG_ABOUT: &str = "\
-arxiv-cli — a no-API, scrape-based command-line client for arXiv.
+arxiv-spider — a no-API, scrape-based command-line client for arXiv.
 
 Fetches arxiv.org pages directly using spider-rs and parses HTML locally, so
 you never need an API key. Supports search, metadata lookup, category listing,
@@ -12,7 +12,7 @@ Tip: wrap long queries in quotes; ids look like `2401.12345` or `cs.CL/0001001`.
 
 #[derive(Parser, Debug)]
 #[command(
-    name = "arxiv",
+    name = "arxiv-spider",
     author,
     version,
     about = "arXiv CLI powered by spider-rs — search, show, list, download, open",

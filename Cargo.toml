@@ -4,11 +4,11 @@ version = "0.1.1"
 edition = "2024"
 license = "MIT"
 description = "A no-API, scrape-based command-line client for arXiv, powered by spider-rs."
-repository = "https://github.com/wjsoj/arxiv-cli"
+repository = "https://github.com/wjsoj/arxiv-spider"
 readme = "README.md"
 keywords = ["arxiv", "cli", "scraper", "research", "papers"]
 categories = ["command-line-utilities"]
-homepage = "https://github.com/wjsoj/arxiv-cli"
+homepage = "https://github.com/wjsoj/arxiv-spider"
 authors = ["wjsoj"]
 exclude = [".cargo/*", "target/*"]
 

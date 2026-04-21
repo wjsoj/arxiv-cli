@@ -29,8 +29,8 @@ Requires Rust 1.80+. Installing from crates.io uses your default toolchain — n
 cargo install arxiv-spider
 
 # or from source
-git clone https://github.com/wjsoj/arxiv-cli.git
-cd arxiv-cli
+git clone https://github.com/wjsoj/arxiv-spider.git
+cd arxiv-spider
 cargo install --path .
 ```
 
